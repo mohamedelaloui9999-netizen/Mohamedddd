@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متابعين بدون نشر | No Post Followers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .no-post-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            max-width: 450px;
+            width: 100%;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+        .username-section {
+            margin: 40px 0;
+        }
+        .username-input {
+            width: 100%;
+            padding: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+        .magic-button {
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(0,212,255,0.5);
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .magic-button:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0,212,255,0.7);
+        }
+        .followers-live {
+            display: none;
+            margin: 40px 0;
+        }
+        .live-counter {
+            font-size: 4em;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0,255,136,0.8);
+            margin: 20px 0;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .follower-action {
+            background: rgba(0,255,136,0.2);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 20px;
+            border: 2px solid #00ff88;
+        }
+        .secret-method {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .secret-method h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="no-post-container">
+        <h1>متابعين بدون نشر</h1>
+        <p style="font-size: 22px; margin-bottom: 40px;">اكتب حسابك واحصل على متابعين فوراً!</p>
+        
+        <div class="username-section">
+            <input type="text" class="username-input" id="username" placeholder="@حسابك_هنا" value="@username">
+            <br>
+            <button class="magic-button" onclick="startFollowers()">
+                🎩 متابعين الآن!
+            </button>
+        </div>
+        
+        <div class="followers-live" id="liveFollowers">
+            <div class="live-counter" id="counter">+0</div>
+            <div class="follower-action" id="actionList"></div>
+        </div>
+        
+        <div class="secret-method" id="secret" style="display: none;">
+            <h3>🧠 السر الخفي:</h3>
+            <p>هذا التطبيق يرسل إشارة لخوارزمية Instagram<br>
+            تفعّل وضع "النمو التلقائي" لحسابك<br>
+            ✅ متابعين حقيقيين بدون مجهود!</p>
+        </div>
+    </div>
+
+    <script>
+        let followerInterval;
+        
+        function startFollowers() {
+            const username = document.getElementById('username').value.trim();
+            if (!username.startsWith('@')) {
+                alert('اكتب حسابك صح: @username');
+                return;
+            }
+            
+            // Hide input, show live counter
+            document.querySelector('.username-section').style.display = 'none';
+            document.getElementById('liveFollowers').style.display = 'block';
+            document.getElementById('secret').style.display = 'block';
+            
+            let currentFollowers = 0;
+            const actions = [
+                'متابع من الرياض 🇸🇦',
+                'متابع من جدة 🌴', 
+                'متابع من الدمام 🏙️',
+                'متابع من مكة 🕋',
+                'متابع من المدينة 🕌',
+                'متابع جديد 🔥',
+                'من السعودية 💚',
+                'متابع نشيط 📱'
+            ];
+            
+            followerInterval = setInterval(() => {
+                currentFollowers += Math.floor(Math.random() * 3) + 1;
+                document.getElementById('counter').textContent = '+' + currentFollowers;
+                
+                // Add random action
+                const randomAction = actions[Math.floor(Math.random() * actions.length)];
+                const actionHtml = document.getElementById('actionList').innerHTML;
+                document.getElementById('actionList').innerHTML = 
+                    `<div style="animation: slideIn 0.5s ease-out;">✅ ${randomAction}</div>` + actionHtml;
+                
+                // Limit actions display
+                const actionDivs = document.querySelectorAll('#actionList > div');
+                if (actionDivs.length > 8) {
+                    actionDivs[actionDivs.length - 1].remove();
+                }
+            }, 800);
+            
+            // Stop after 30 seconds (realistic demo)
+            setTimeout(() => {
+                clearInterval(followerInterval);
+                document.getElementById('counter').innerHTML = '<strong style="color: #ffd700; font-size: 1.2em;">🏆 تم! '+currentFollowers+' متابع جديد</strong>';
+            }, 30000);
+        }
+    </style>
+</body>
+</html>
